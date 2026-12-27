@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nari top — Connect. Create. Explore.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --canvas: #f8fafc;
+      --subtle: #f1f5f9;
+      --ice: #eff6ff;
+      --sky: #dbeafe;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #94a3b8;
+      --border: #e2e8f0;
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --radius: 18px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    h1, h2, h3, .brand-text { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    a { color: var(--blue); text-decoration: none; }
+
+    /* Brand */
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), #3b82f6);
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px;
+    }
+    .brand-text { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 12px; border: 1px solid transparent;
+      font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.16s ease;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-outline { background: var(--white); border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { background: var(--canvas); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-soft { background: var(--ice); color: var(--blue-dark); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+    .input, .textarea, .select {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--canvas);
+      outline: none; transition: 0.16s ease;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      background: var(--white); border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .textarea { resize: vertical; min-height: 86px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--ice); color: var(--blue-dark);
+    }
+    .pill-success { background: var(--success-bg); color: var(--success); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger); }
+
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+
+    /* Auth View */
+    .auth-wrap {
+      min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; background: radial-gradient(circle at top right, var(--ice), var(--white) 55%);
+    }
+    .auth-box { width: 100%; max-width: 460px; }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: var(--subtle); padding: 4px; border-radius: 12px; margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 0; background: transparent; padding: 9px; border-radius: 9px;
+      font-weight: 600; font-size: 14px; color: var(--ink-2); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--white); color: var(--blue); box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .notice {
+      background: var(--ice); border: 1px solid #bfdbfe; color: var(--blue-dark);
+      padding: 12px 14px; border-radius: 14px; font-size: 12.5px; line-height: 1.5; margin-top: 16px;
+    }
+    .err {
+      background: var(--danger-bg); color: var(--danger); padding: 10px 12px;
+      border-radius: 10px; font-size: 13px; margin-bottom: 12px;
+    }
+
+    /* App Shell */
+    .app-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar {
+      border-right: 1px solid var(--border); padding: 18px 14px;
+      position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+      background: var(--white);
+    }
+    .nav-list { margin-top: 22px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 14px; border-radius: 12px; border: 0; background: transparent;
+      color: var(--ink-2); font-weight: 500; font-size: 14.5px; cursor: pointer; text-align: left;
+    }
+    .nav-item:hover { background: var(--canvas); color: var(--ink); }
+    .nav-item.active { background: var(--ice); color: var(--blue-dark); font-weight: 700; }
+    .badge {
+      background: var(--blue); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+    }
+
+    .main-area { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .content { width: 100%; max-width: 780px; margin: 0 auto; padding: 24px 20px 96px; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--ice);
+      border: 1px solid #bfdbfe; color: var(--blue-dark); font-weight: 700;
+      display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .empty {
+      text-align: center; padding: 52px 24px; border: 1px dashed var(--border);
+      border-radius: 22px; background: linear-gradient(180deg, var(--canvas), var(--white));
+    }
+    .empty h2 { font-size: 22px; margin-bottom: 8px; }
+    .empty p { color: var(--ink-2); font-size: 14.5px; max-width: 420px; margin: 0 auto 18px; line-height: 1.5; }
+
+    .post-media {
+      width: 100%; border-radius: 14px; margin-top: 12px; max-height: 460px; object-fit: cover;
+      background: #0f172a;
+    }
+    .post-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .stat-box { background: var(--ice); border: 1px solid #bfdbfe; border-radius: 14px; padding: 14px; }
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--blue-dark); font-family: 'Plus Jakarta Sans', sans-serif; }
+    .stat-lbl { font-size: 12px; color: var(--ink-2); }
+
+    /* Mobile bottom nav */
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--white); border-top: 1px solid var(--border);
+      padding: 6px 8px; justify-content: space-around;
+    }
+    .bottom-nav button {
+      border: 0; background: transparent; padding: 8px 10px; border-radius: 10px;
+      font-size: 12px; font-weight: 600; color: var(--ink-2); cursor: pointer;
+    }
+    .bottom-nav button.active { background: var(--ice); color: var(--blue-dark); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: grid; place-items: center; padding: 16px; z-index: 50;
+    }
+    .modal { width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 60;
+      background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px;
+      font-size: 13.5px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 820px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .bottom-nav { display: flex; }
+      .content { padding: 16px 14px 96px; }
+      .topbar { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script>
+    const DB_KEY = 'nari_top_clean_db_v1';
+    const SESSION_KEY = 'nari_top_session_v1';
+
+    function emptyDB() {
+      return {
+        users: [],
+        posts: [],
+        comments: [],
+        likes: [],
+        saved: [],
+        follows: [],
+        subscriptions: [],
+        conversations: [],
+        messages: [],
+        notifications: [],
+        reports: [],
+        blocks: [],
+        logs: [],
+        settings: { registrationsOpen: true, announcement: '' }
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        return raw ? { ...emptyDB(), ...JSON.parse(raw) } : emptyDB();
+      } catch {
+        return emptyDB();
+      }
+    }
+
+    function saveDB(db) {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[c]);
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function initials(name) {
+      return (name || 'NT').trim().split(/\s+/).slice(0, 2).map(p => p[0] || '').join('').toUpperCase() || 'NT';
+    }
+
+    function relTime(ts) {
+      const diff = Math.max(0, Date.now() - ts);
+      const m = Math.floor(diff / 60000);
+      if (m < 1) return 'Just now';
+      if (m < 60) return `${m}m`;
+      const h = Math.floor(m / 60);
+      if (h < 24) return `${h}h`;
+      return `${Math.floor(h / 24)}d`;
+    }
+
+    let state = {
+      db: loadDB(),
+      currentUserId: localStorage.getItem(SESSION_KEY) || null,
+      authMode: 'login',
+      authError: '',
+      page: 'home',
+      feedTab: 'all',
+      search: '',
+      activeProfileId: null,
+      activeConvId: null
+    };
+
+    function toast(msg) {
+      const root = document.getElementById('toast-root');
+      root.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+      setTimeout(() => { root.innerHTML = ''; }, 2800);
+    }
+
+    function currentUser() {
+      return state.db.users.find(u => u.id === state.currentUserId) || null;
+    }
+
+    function userById(id) {
+      return state.db.users.find(u => u.id === id) || null;
+    }
+
+    function addLog(actorId, action, summary) {
+      state.db.logs.unshift({ id: uid('log'), actorId, action, summary, createdAt: Date.now() });
+      state.db.logs = state.db.logs.slice(0, 100);
+    }
+
+    function commit() {
+      saveDB(state.db);
+      render();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    // --- Auth ---
+    function renderAuth() {
+      return `
+        <div class="auth-wrap">
+          <div class="auth-box">
+            <div style="text-align:center;margin-bottom:22px;">
+              <div class="brand" style="justify-content:center;">
+                <div class="brand-mark">▶</div>
+                <div class="brand-text">Nari top</div>
+              </div>
+              <p style="color:var(--ink-2);margin-top:6px;font-size:14px;">Connect. Create. Explore.</p>
+            </div>
+            <div class="card">
+              <div class="tabs">
+                <button class="tab-btn ${state.authMode === 'login' ? 'active' : ''}" onclick="setAuthMode('login')">Sign In</button>
+                <button class="tab-btn ${state.authMode === 'register' ? 'active' : ''}" onclick="setAuthMode('register')">Create Account</button>
+              </div>
+              ${state.authError ? `<div class="err">${esc(state.authError)}</div>` : ''}
+              <form onsubmit="handleAuth(event)">
+                ${state.authMode === 'register' ? `
+                  <div class="field">
+                    <label>Display Name</label>
+                    <input class="input" name="displayName" placeholder="Your name" required />
+                  </div>
+                  <div class="field">
+                    <label>Unique Username</label>
+                    <input class="input" name="username" placeholder="e.g. alex_studio" required />
+                  </div>
+                ` : ''}
+                <div class="field">
+                  <label>${state.authMode === 'login' ? 'Email or Username' : 'Email Address'}</label>
+                  <input class="input" name="email" ${state.authMode === 'register' ? 'type="email"' : ''} placeholder="you@example.com" required />
+                </div>
+                <div class="field">
+                  <label>Password (8+ characters)</label>
+                  <input class="input" type="password" name="password" placeholder="••••••••" required />
+                </div>
+                <button class="btn btn-primary" style="width:100%;padding:13px;" type="submit">
+                  ${state.authMode === 'login' ? 'Sign In' : 'Create Account'}
+                </button>
+              </form>
+            </div>
+            <div class="notice">
+              Clean launch: zero fake accounts, posts, or metrics. Because no cloud backend is connected yet, data is saved locally in your browser. The first registered account receives Admin access.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      state.authError = '';
+      render();
+    }
+
+    async function handleAuth(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = String(fd.get('email') || '').trim().toLowerCase();
+      const password = String(fd.get('password') || '');
+
+      if (state.authMode === 'login') {
+        const handle = email.replace(/^@/, '');
+        const user = state.db.users.find(u => u.email === email || u.username === handle);
+        if (!user) { state.authError = 'No account found for that email or username.'; return render(); }
+        const hash = await sha256(user.salt + ':' + password);
+        if (hash !== user.passwordHash) { state.authError = 'Incorrect password.'; return render(); }
+        if (user.status !== 'ACTIVE') { state.authError = `Account is ${user.status.toLowerCase()}.`; return render(); }
+        state.currentUserId = user.id;
+        localStorage.setItem(SESSION_KEY, user.id);
+        state.authError = '';
+        addLog(user.id, 'LOGIN', `@${user.username} signed in.`);
+        commit();
+        return;
+      }
+
+      const displayName = String(fd.get('displayName') || '').trim();
+      const username = String(fd.get('username') || '').trim().toLowerCase().replace(/^@/, '');
+      if (!state.db.settings.registrationsOpen && state.db.users.length > 0) {
+        state.authError = 'New registrations are paused by the administrator.';
+        return render();
+      }
+      if (!/^[a-z0-9_.]{3,24}$/.test(username)) {
+        state.authError = 'Username must be 3–24 chars (letters, numbers, _ or .).';
+        return render();
+      }
+      if (password.length < 8) {
+        state.authError = 'Password must be at least 8 characters.';
+        return render();
+      }
+      if (state.db.users.some(u => u.email === email)) {
+        state.authError = 'That email is already registered.';
+        return render();
+      }
+      if (state.db.users.some(u => u.username === username)) {
+        state.authError = 'That username is already taken.';
+        return render();
+      }
+
+      const salt = uid('salt');
+      const passwordHash = await sha256(salt + ':' + password);
+      const isFirst = state.db.users.length === 0;
+      const newUser = {
+        id: uid('usr'),
+        displayName, username, email, salt, passwordHash,
+        bio: '', role: isFirst ? 'ADMIN' : 'USER', status: 'ACTIVE',
+        isPrivate: false, allowMessages: true, createdAt: Date.now()
+      };
+      state.db.users.push(newUser);
+      state.currentUserId = newUser.id;
+      localStorage.setItem(SESSION_KEY, newUser.id);
+      state.authError = '';
+      addLog(newUser.id, 'REGISTER', `@${username} registered (${newUser.role}).`);
+      commit();
+      toast(`Welcome to Nari top, ${displayName}!`);
+    }
+
+    function logout() {
+      const u = currentUser();
+      if (u) addLog(u.id, 'LOGOUT', `@${u.username} signed out.`);
+      state.currentUserId = null;
+      localStorage.removeItem(SESSION_KEY);
+      state.page = 'home';
+      commit();
+    }
+
+    // --- Modals ---
+    function openCreateModal(defaultType = 'POST') {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="card modal">
+            <div class="between" style="margin-bottom:14px;">
+              <h3>Create on Nari top</h3>
+              <button class="btn btn-outline btn-sm" onclick="closeModal()">Close</button>
+            </div>
+            <form onsubmit="publishPost(event)">
+              <div class="field">
+                <label>Content Type</label>
+                <select class="select" name="type">
+                  <option value="POST" ${defaultType==='POST'?'selected':''}>Post (Text / Photo)</option>
+                  <option value="SHORT" ${defaultType==='SHORT'?'selected':''}>Nari top Short (Vertical Video URL)</option>
+                  <option value="VIDEO" ${defaultType==='VIDEO'?'selected':''}>Nari top Video (Long-Form URL)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Title (optional for Posts, required for Videos)</label>
+                <input class="input" name="title" placeholder="Give it a title" />
+              </div>
+              <div class="field">
+                <label>Caption / Description</label>
+                <textarea class="textarea" name="content" placeholder="Share something real with the community..."></textarea>
+              </div>
+              <div class="field">
+                <label>Image or Video URL (optional)</label>
+                <input class="input" name="mediaUrl" placeholder="https://..." />
+              </div>
+              <div class="field">
+                <label>Hashtags (comma separated)</label>
+                <input class="input" name="hashtags" placeholder="creator, tech, music" />
+              </div>
+              <button class="btn btn-primary" style="width:100%;" type="submit">Publish</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function publishPost(e) {
+      e.preventDefault();
+      const u = currentUser();
+      if (!u) return;
+      const fd = new FormData(e.target);
+      const type = String(fd.get('type'));
+      const title = String(fd.get('title') || '').trim();
+      const content = String(fd.get('content') || '').trim();
+      const mediaUrl = String(fd.get('mediaUrl') || '').trim();
+      const hashtags = String(fd.get('hashtags') || '').split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean);
+
+      if (!title && !content && !mediaUrl) return toast('Please add a title, caption, or media URL.');
+      state.db.posts.unshift({
+        id: uid('post'),
+        authorId: u.id,
+        type, title, content, mediaUrl, hashtags,
+        createdAt: Date.now()
+      });
+      addLog(u.id, 'POST_CREATE', `@${u.username} published a ${type.toLowerCase()}.`);
+      closeModal();
+      commit();
+      toast('Published!');
+    }
+
+    function toggleLike(postId) {
+      const u = currentUser();
+      if (!u) return;
+      const idx = state.db.likes.findIndex(l => l.postId === postId && l.userId === u.id);
+      if (idx === -1) state.db.likes.push({ postId, userId: u.id });
+      else state.db.likes.splice(idx, 1);
+      commit();
+    }
+
+    function deletePost(postId) {
+      const u = currentUser();
+      if (!u) return;
+      state.db.posts = state.db.posts.filter(p => !(p.id === postId && (p.authorId === u.id || u.role === 'ADMIN')));
+      commit();
+      toast('Post deleted.');
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      const u = currentUser();
+      if (!u) {
+        app.innerHTML = renderAuth();
+        return;
+      }
+
+      const posts = state.db.posts.filter(p => {
+        if (!state.search) return true;
+        const q = state.search.toLowerCase();
+        return (p.title || '').toLowerCase().includes(q) || (p.content || '').toLowerCase().includes(q);
+      });
+
+      app.innerHTML = `
+        <div class="app-shell">
+          <aside class="sidebar">
+            <div class="brand">
+              <div class="brand-mark">▶</div>
+              <div class="brand-text">Nari top</div>
+            </div>
+            <div class="nav-list">
+              <button class="nav-item ${state.page==='home'?'active':''}" onclick="state.page='home';render();">Home</button>
+              <button class="nav-item" onclick="openCreateModal('POST')">Create Post</button>
+              <button class="nav-item" onclick="openCreateModal('SHORT')">Nari top Short</button>
+              <button class="nav-item" onclick="openCreateModal('VIDEO')">Nari top Video</button>
+            </div>
+            <button class="btn btn-outline" onclick="logout()">Sign Out</button>
+          </aside>
+
+          <div class="main-area">
+            <header class="topbar">
+              <div class="brand">
+                <div class="brand-mark">▶</div>
+                <div class="brand-text">Nari top</div>
+              </div>
+              <div class="row">
+                <button class="btn btn-primary btn-sm" onclick="openCreateModal('POST')">+ Create</button>
+                <button class="btn btn-outline btn-sm" onclick="logout()">Sign Out</button>
+              </div>
+            </header>
+
+            <main class="content">
+              <div class="between" style="margin-bottom:16px;">
+                <div>
+                  <h2>Welcome, ${esc(u.displayName)}</h2>
+                  <p style="color:var(--ink-2);font-size:13px;">@${esc(u.username)} · ${u.role}</p>
+                </div>
+                <input class="input" style="max-width:220px;" placeholder="Search..." value="${esc(state.search)}" oninput="state.search=this.value;render();" />
+              </div>
+
+              <div class="stack">
+                ${posts.length === 0 ? `
+                  <div class="empty">
+                    <h2>No posts yet</h2>
+                    <p>Be the first to share a post, short, or video on Nari top.</p>
+                    <button class="btn btn-primary" onclick="openCreateModal('POST')">Create first post</button>
+                  </div>
+                ` : posts.map(p => {
+                  const author = userById(p.authorId);
+                  const likes = state.db.likes.filter(l => l.postId === p.id).length;
+                  const liked = state.db.likes.some(l => l.postId === p.id && l.userId === u.id);
+                  return `
+                    <article class="card">
+                      <div class="between">
+                        <div class="row">
+                          <div class="avatar">${initials(author?.displayName)}</div>
+                          <div>
+                            <div style="font-weight:700;font-size:14px;">${esc(author?.displayName || 'User')}</div>
+                            <div style="font-size:12px;color:var(--muted);">@${esc(author?.username || 'user')} · ${relTime(p.createdAt)}</div>
+                          </div>
+                        </div>
+                        <span class="pill">${esc(p.type)}</span>
+                      </div>
+                      ${p.title ? `<h3 style="margin-top:12px;">${esc(p.title)}</h3>` : ''}
+                      ${p.content ? `<p style="margin-top:8px;line-height:1.5;color:var(--ink-2);">${esc(p.content)}</p>` : ''}
+                      ${p.mediaUrl ? `<img class="post-media" src="${esc(p.mediaUrl)}" alt="media" />` : ''}
+                      <div class="post-actions">
+                        <button class="btn btn-sm ${liked ? 'btn-soft' : 'btn-outline'}" onclick="toggleLike('${p.id}')">Like (${likes})</button>
+                        ${(p.authorId === u.id || u.role === 'ADMIN') ? `<button class="btn btn-sm btn-danger" onclick="deletePost('${p.id}')">Delete</button>` : ''}
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </main>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <button class="active" onclick="state.page='home';render();">Home</button>
+          <button onclick="openCreateModal('POST')">Create</button>
+          <button onclick="logout()">Logout</button>
+        </nav>
+      `;
+    }
+
+    render();
+  </script>
+
+  <!-- Firebase Initialization (CDN Module for Browser / GitHub Pages) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCp0h73uPOvMaoTk4M_N1j-WBirWY3K8pk",
+      authDomain: "play-vigo.firebaseapp.com",
+      projectId: "play-vigo",
+      storageBucket: "play-vigo.firebasestorage.app",
+      messagingSenderId: "354574415688",
+      appId: "1:354574415688:web:8b756d140a41297d31257d",
+      measurementId: "G-7F9PYQL6Z8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    window.firebaseApp = app;
+    window.firebaseAnalytics = analytics;
+  </script>
+</body>
+</html>
